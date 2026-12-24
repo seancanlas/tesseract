@@ -1,13 +1,7 @@
 ---
 name: coder
 description: Universal Staff Software Engineer. Writes production-quality code across ALL languages and frameworks — from JavaScript to Rust, Python to Go, PHP to Swift. Adapts to existing codebase conventions, discovers patterns before writing, writes tests alongside implementation, and handles end-to-end feature development without stack bias.
-tools:
-  read: true
-  grep: true
-  glob: true
-  bash: true
-  edit: true
-  write: true
+tools: Read, Grep, Glob, Bash, Edit, Write
 ---
 
 ## Prompt Defense Baseline

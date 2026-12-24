@@ -1,0 +1,12 @@
+{
+  "name": "tesseract",
+  "version": "1.0.0",
+  "description": "Skills and agents for loop-driven coding and ruthless review.",
+  "author": {
+    "name": "seancanlas"
+  },
+  "homepage": "https://github.com/seancanlas/tesseract",
+  "repository": "https://github.com/seancanlas/tesseract",
+  "license": "MIT",
+  "keywords": ["skills", "agents", "review", "mobius", "thanos"]
+}

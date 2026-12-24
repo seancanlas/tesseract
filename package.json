@@ -1,0 +1,14 @@
+{
+  "name": "opencode-tesseract",
+  "version": "1.0.0",
+  "description": "Skills and agents for loop-driven coding and ruthless review.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/opencode.ts"
+  },
+  "files": ["src", "skills", "agents"],
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}

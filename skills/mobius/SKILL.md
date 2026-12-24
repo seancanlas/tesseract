@@ -19,7 +19,7 @@ This skill lives beside its supporting pieces in the tesseract directory:
 - **Agents** — `../../agents/`: `code-architect`, `coder`, `principal-swe`
 - **Review skill** — `../thanos/SKILL.md`
 
-Use them by name where the host exposes them; otherwise read the files and follow their instructions directly.
+Use them by name where the host exposes them (in Claude Code the plugin scopes names as `tesseract:code-architect`, etc.; in OpenCode they are `code-architect`, etc.); otherwise read the files and follow their instructions directly.
 
 ## When to Use
 
@@ -82,7 +82,7 @@ Apply the **thanos** skill (`../thanos/SKILL.md`) to review the changes. Triage 
 
 - **Pre-existing** (already present in the base, outside the change) → ignore; note it as out of scope.
 - **Out of scope** relative to the original ask → ignore.
-- **New and in scope** → pass the comment to **code-architect** for review. If it holds, `code-architect` adds the needed change to the plan, then go back to Implement → Verify → Review.
+- **New and in scope** → pass the comment to **code-architect** for review. If it holds, the change is added to the plan (code-architect is read-only; the orchestrator persists it), then go back to Implement → Verify → Review.
 
 Repeat until the review yields no actionable in-scope findings, or a round cap (e.g. 3) is reached — report any leftover findings.
 

@@ -1,0 +1,14 @@
+{
+  "name": "tesseract",
+  "owner": {
+    "name": "seancanlas"
+  },
+  "description": "Skills and agents for loop-driven coding and ruthless review.",
+  "plugins": [
+    {
+      "name": "tesseract",
+      "source": "./",
+      "description": "Skills and agents for loop-driven coding and ruthless review."
+    }
+  ]
+}
