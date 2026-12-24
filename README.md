@@ -54,7 +54,7 @@ ask + context + scope
 ### Claude Code
 
 ```
-/plugin marketplace add seancanlas/tesseract
+codex plugin add tesseract@github:seancanlas/tesseract
 /plugin install tesseract@tesseract
 ```
 
@@ -76,6 +76,35 @@ or add it to `opencode.json(c)`:
 ```
 
 The plugin registers both skills (`mobius`, `thanos`) and all three agents (`code-architect`, `coder`, `principal-swe`) when loaded.
+
+### Codex
+
+From disk (no marketplace needed):
+
+1. Copy the plugin into Codex's plugin directory:
+
+   ```sh
+   cp -R /path/to/tesseract/.claude ~/.claude/plugins/tesseract
+   ```
+
+   Or point Codex at the repo directory via `--add-dir` in your Codex config.
+
+2. Verify it loaded:
+
+   ```sh
+   codex plugin list    # should show tesseract
+   ```
+
+3. Use the skills and agents:
+
+   - `/tesseract:thanos` / `/tesseract:mobius` — skills
+   - `tesseract:code-architect` / `tesseract:coder` / `tesseract:principal-swe` — agents (namespaced under the plugin)
+
+Or, from a running session, you can also `/plugin marketplace add seancanlas/tesseract` if you've configured the marketplace source pointing at this GitHub repo.
+
+### Marketplace (future)
+
+To publish to the Codex marketplace, a separate marketplace repo would be needed (a `marketplace.json` root with `plugins` entry referencing `./plugins/tesseract`). That's a separate process from the disk-based install above.
 
 ### Manual / local use
 
