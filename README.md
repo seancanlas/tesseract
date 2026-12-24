@@ -1,6 +1,6 @@
 # Tesseract
 
-Skills and agents for loop-driven coding and ruthless review, for **OpenCode** and **Claude Code**.
+Skills and agents for loop-driven coding and ruthless review, for **Claude Code**, **Codex**, and **OpenCode**. Skills are also installable through `npx skills`.
 
 > *Dread it. Run from it. Bloat arrives all the same.*
 
@@ -45,16 +45,25 @@ commit + push ──► loop finished
 ```
 
 - **Thanos** reports findings in-session and never posts to a PR or external system unless asked.
-- **Code-architect** is read-only; the orchestrator persists the plan it shapes.
-- **Mobius** exits when tests pass, no actionable in-scope findings remain, and the change is committed and pushed. A round cap (3) stops runaway loops.
+- **Code-architect** is read-only; the main agent persists the plan it shapes.
+- **Mobius** exits when tests pass, no actionable in-scope findings remain, and the change is committed and pushed. A round cap of 3 stops runaway review loops.
 
 ## Installation
 
 ### Claude Code
 
+From a Claude Code session:
+
 ```
-codex plugin add tesseract@github:seancanlas/tesseract
+/plugin marketplace add seancanlas/tesseract
 /plugin install tesseract@tesseract
+```
+
+Or from the CLI:
+
+```sh
+claude plugin marketplace add seancanlas/tesseract
+claude plugin install tesseract@tesseract
 ```
 
 Claude Code reads `.claude-plugin/plugin.json`. Skills appear as `/tesseract:thanos`, `/tesseract:mobius`; agents are namespaced as `tesseract:code-architect`, `tesseract:omnigineer`.
@@ -74,40 +83,35 @@ or add it to `opencode.json(c)`:
 }
 ```
 
-The plugin registers both skills (`mobius`, `thanos`) and both agents (`code-architect`, `omnigineer`) when loaded.
+The plugin registers namespaced skills (`tesseract-mobius`, `tesseract-thanos`) and agents (`tesseract-code-architect`, `tesseract-omnigineer`) when loaded.
 
 ### Codex
 
-From disk (no marketplace needed):
+```sh
+codex plugin marketplace add seancanlas/tesseract
+codex plugin add tesseract@tesseract
+```
 
-1. Copy the plugin into Codex's plugin directory:
+Or from a local clone, point Codex at the repo directory:
 
-   ```sh
-   cp -R /path/to/tesseract/.claude ~/.claude/plugins/tesseract
-   ```
+```sh
+codex plugin marketplace add /path/to/tesseract
+codex plugin add tesseract@tesseract
+```
 
-   Or point Codex at the repo directory via `--add-dir` in your Codex config.
+Codex reads `.codex-plugin/plugin.json` and the legacy-compatible `.claude-plugin/marketplace.json`. Codex plugins currently support skills but not plugin-bundled custom subagents, so Codex loads `mobius` and `thanos`; Mobius reads the bundled `agents/*.md` instructions directly when the agent roles are not registered.
 
-2. Verify it loaded:
+### npx skills
 
-   ```sh
-   codex plugin list    # should show tesseract
-   ```
+```sh
+npx skills add seancanlas/tesseract
+```
 
-3. Use the skills and agents:
-
-    - `/tesseract:thanos` / `/tesseract:mobius` — skills
-    - `tesseract:code-architect` / `tesseract:omnigineer` — agents (namespaced under the plugin)
-
-Or, from a running session, you can also `/plugin marketplace add seancanlas/tesseract` if you've configured the marketplace source pointing at this GitHub repo.
-
-### Marketplace (future)
-
-To publish to the Codex marketplace, a separate marketplace repo would be needed (a `marketplace.json` root with `plugins` entry referencing `./plugins/tesseract`). That's a separate process from the disk-based install above.
+This installs the skills (`mobius`, `thanos`) into the selected agent's skills directory. `npx skills` installs skills only, not `agents/`; when agent files are unavailable, Mobius performs those roles directly. Use the Claude Code or OpenCode plugin installs when you want the agents registered as subagents.
 
 ### Manual / local use
 
-Copy `skills/<name>/` into your agent's skills directory, or point OpenCode at this repo's `skills` folder via the `skills` array in `opencode.json(c)`. For local OpenCode plugin development, put the repo path in `plugins` and run `opencode service restart`.
+Copy `skills/<name>/` into your agent's skills directory. For Claude Code, also copy `agents/*.md` into `~/.claude/agents/` if you want unnamespaced agents. For local OpenCode plugin development, put the repo path in `plugins` in `opencode.json(c)` and run `opencode service restart`.
 
 ## Usage examples
 
@@ -124,16 +128,19 @@ Copy `skills/<name>/` into your agent's skills directory, or point OpenCode at t
 tesseract/
 ├── .claude-plugin/
 │   ├── plugin.json        # Claude Code manifest
-│   └── marketplace.json   # Claude Code install from GitHub
+│   └── marketplace.json   # Claude Code / legacy Codex marketplace manifest
+├── .codex-plugin/
+│   └── plugin.json        # Codex manifest
 ├── src/
 │   └── opencode.ts        # OpenCode plugin server entry
 ├── package.json           # OpenCode plugin package
 ├── skills/
 │   ├── mobius/SKILL.md
 │   └── thanos/SKILL.md
-└── agents/
-    ├── code-architect.md
-    └── omnigineer.md
+├── agents/
+│   ├── code-architect.md
+│   └── omnigineer.md
+└── LICENSE
 ```
 
 ## Which should I reach for?
@@ -163,4 +170,4 @@ tesseract/
 
 ## License
 
-MIT for the bundled skills, as noted in their frontmatter.
+MIT. See `LICENSE`; skills also carry the license in their frontmatter.

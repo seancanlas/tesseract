@@ -19,7 +19,9 @@ This skill lives beside its supporting pieces in the tesseract directory:
 - **Agents** — `../../agents/`: `code-architect`, `omnigineer`
 - **Review skill** — `../thanos/SKILL.md`
 
-Use them by name where the host exposes them (in Claude Code the plugin scopes names as `tesseract:code-architect`, etc.; in OpenCode they are `code-architect`, etc.); otherwise read the files and follow their instructions directly.
+Use them by name where the host exposes them (in Claude Code the plugin scopes names as `tesseract:code-architect`, etc.; in OpenCode they are `tesseract-code-architect`, `tesseract-omnigineer`, `tesseract-mobius`, `tesseract-thanos`); otherwise read the files and follow their instructions directly.
+
+If an agent or sibling skill file is unavailable (for example after a skills-only `npx skills` install), perform that phase yourself using the same role guidance instead of stopping. Do not fail solely because a referenced file is missing.
 
 ## When to Use
 
@@ -69,8 +71,6 @@ If the project has a test suite, run it before implementation and record the com
 Implement the plan with **omnigineer** — universal, polyglot; default choice.
 Keep the implementation minimal, consistent with existing conventions, free of unnecessary abstraction, and covered by tests with explicit boundary validation.
 
-> **Project Rules:** Before executing, locate the workspace root `AGENTS.md` (or `CONVENTIONS.md`, `.editorconfig`) and follow its rules above any conflicting instructions here.
-
 ### 5. Verify
 
 Run the project's checks — tests, lint, typecheck, build — and fix failures before moving on. Report the commands run and their results. If the project has no test suite or tooling, say so rather than inventing checks.
@@ -81,9 +81,9 @@ Apply the **thanos** skill (`../thanos/SKILL.md`) to review the changes. Triage 
 
 - **Pre-existing** (already present in the base, outside the change) → ignore; note it as out of scope.
 - **Out of scope** relative to the original ask → ignore.
-- **New and in scope** → pass the comment to **code-architect** for review. If it holds, the change is added to the plan (code-architect is read-only; the orchestrator persists it), then go back to Implement → Verify → Review.
+- **New and in scope** → pass the comment to **code-architect** for review. If it holds, the change is added to the plan (code-architect is read-only; the main agent persists it), then go back to Implement → Verify → Review.
 
-Repeat until the review yields no actionable in-scope findings, or a round cap (e.g. 3) is reached — report any leftover findings.
+Repeat until the review yields no actionable in-scope findings, or a round cap of 3 is reached — report any leftover findings.
 
 ### 7. Tests After Review
 
@@ -91,7 +91,7 @@ After the review is clean (and after any edits it caused), run the project's tes
 
 ### 8. Version Control Phase
 
-Commit the intended changes only with a clear message, and push to the remote. Once pushed, the loop is finished. If the project is not a git repo, has no remote, or pushing fails, report that instead of claiming completion.
+Before committing, inspect `git status` and stage only the files changed for this task; never stage unrelated user changes. If the current branch is the default branch and the user did not ask to commit there, create a task branch first. Commit the intended changes with a clear message, then push the branch to the remote. Once pushed, the loop is finished. If the project is not a git repo, has no remote, or pushing fails, report that instead of claiming completion.
 
 ## Exit Condition
 

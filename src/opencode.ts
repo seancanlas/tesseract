@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url"
 import { Agent, Plugin, Skill } from "@opencode/plugin"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
+const prefix = "tesseract-"
 
 // shortcut: parses single-line scalar frontmatter only, enough for this repo's skills and agents
 function parseFile(path: string) {
@@ -43,15 +44,38 @@ function loadAgents() {
     .map((file) => {
       const id = file.slice(0, -3)
       const { data, body } = parseFile(join(root, "agents", file))
-      const tools = (data.tools ?? "").split(",").map((tool) => tool.trim())
+      const tools = (data.tools ?? "")
+        .split(",")
+        .map((tool) => tool.trim().toLowerCase())
+        .filter(Boolean)
       return {
         id,
         name: data.name ?? id,
         description: data.description,
         body,
-        writes: tools.some((tool) => /^(edit|write)$/i.test(tool)),
+        tools,
       }
     })
+}
+
+// OpenCode actions allowed by each agent's `tools` list; anything else is denied.
+const toolActions: Record<string, string> = {
+  read: "read",
+  grep: "grep",
+  glob: "glob",
+  bash: "shell",
+  edit: "edit",
+  write: "edit",
+  patch: "edit",
+  webfetch: "webfetch",
+  websearch: "websearch",
+  task: "subagent",
+}
+const restrictedActions = ["edit", "shell", "webfetch", "websearch", "subagent"]
+
+function deniedActions(tools: string[]) {
+  const allowed = new Set(tools.map((tool) => toolActions[tool]).filter(Boolean))
+  return restrictedActions.filter((action) => !allowed.has(action))
 }
 
 export default Plugin.define({
@@ -61,8 +85,8 @@ export default Plugin.define({
     await ctx.skill.transform((editor) => {
       for (const skill of skills) {
         editor.add({
-          id: Skill.ID.make(skill.id),
-          name: Skill.Name.make(skill.name),
+          id: Skill.ID.make(`${prefix}${skill.id}`),
+          name: Skill.Name.make(`${prefix}${skill.name}`),
           description: skill.description,
           path: Skill.Info.fields.path.make(skill.path),
           content: skill.content,
@@ -73,12 +97,14 @@ export default Plugin.define({
     const agents = loadAgents()
     await ctx.agent.transform((editor) => {
       for (const agent of agents) {
-        editor.update(agent.id, (draft) => {
-          draft.name = Agent.Name.make(agent.name)
+        const id = `${prefix}${agent.id}`
+        const denied = deniedActions(agent.tools)
+        editor.update(id, (draft) => {
+          draft.name = Agent.Name.make(`${prefix}${agent.name}`)
           draft.description = agent.description
           draft.mode = "subagent"
           draft.system = agent.body
-          if (!agent.writes) draft.permissions.push({ action: "edit", resource: "*", effect: "deny" })
+          for (const action of denied) draft.permissions.push({ action, resource: "*", effect: "deny" })
         })
       }
     })
