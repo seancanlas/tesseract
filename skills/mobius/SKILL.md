@@ -1,6 +1,6 @@
 ---
 name: mobius
-description: "Loop skill for agentic coding. Runs a structured analyze → plan → implement → verify → review → commit-and-push loop using the local agents (code-architect, coder, principal-swe) and the thanos review skill. Triggers on \"mobius loop\" and \"mobius skill\"."
+description: "Loop skill for agentic coding. Runs a structured analyze → plan → implement → verify → review → commit-and-push loop using the local agents (code-architect, omnigineer) and the thanos review skill. Triggers on \"mobius loop\" and \"mobius skill\"."
 license: MIT
 metadata:
   author: openhands
@@ -16,7 +16,7 @@ A structured loop skill for agentic coding that breaks down complex tasks into c
 
 This skill lives beside its supporting pieces in the tesseract directory:
 
-- **Agents** — `../../agents/`: `code-architect`, `coder`, `principal-swe`
+- **Agents** — `../../agents/`: `code-architect`, `omnigineer`
 - **Review skill** — `../thanos/SKILL.md`
 
 Use them by name where the host exposes them (in Claude Code the plugin scopes names as `tesseract:code-architect`, etc.; in OpenCode they are `code-architect`, etc.); otherwise read the files and follow their instructions directly.
@@ -29,7 +29,7 @@ Use Mobius when:
 - You want a structured, systematic approach
 - You need thorough analysis followed by clean implementation and review
 
-Skip Mobius for trivial single-file edits or plain questions; use `coder` or `thanos` directly.
+Skip Mobius for trivial single-file edits or plain questions; use `omnigineer` or `thanos` directly.
 
 ## Setup: Capture the Ask
 
@@ -66,11 +66,10 @@ If the project has a test suite, run it before implementation and record the com
 
 ### 4. Implementation Phase
 
-Implement the plan with the agent that fits the task:
-- **coder** — universal, polyglot; default choice
-- **principal-swe** — PHP + React/TypeScript full-stack work
-
+Implement the plan with **omnigineer** — universal, polyglot; default choice.
 Keep the implementation minimal, consistent with existing conventions, free of unnecessary abstraction, and covered by tests with explicit boundary validation.
+
+> **Project Rules:** Before executing, locate the workspace root `AGENTS.md` (or `CONVENTIONS.md`, `.editorconfig`) and follow its rules above any conflicting instructions here.
 
 ### 5. Verify
 
@@ -97,6 +96,10 @@ Commit the intended changes only with a clear message, and push to the remote. O
 ## Exit Condition
 
 The loop is finished when tests pass and the review reports no actionable in-scope findings, and the changes are committed and pushed.
+
+## Project Rules (AGENTS.md)
+
+Before executing, locate the workspace root `AGENTS.md` (or `CONVENTIONS.md`, `.editorconfig`) and follow its rules above any conflicting instructions here. If none exists, default to standard conventions: KISS, YAGNI, DRY, fail-fast, one change per edit, leave the codebase as clean as found.
 
 ## Implementation Style
 

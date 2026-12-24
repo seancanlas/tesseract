@@ -4,7 +4,7 @@ Skills and agents for loop-driven coding and ruthless review, for **OpenCode** a
 
 > *Dread it. Run from it. Bloat arrives all the same.*
 
-Tesseract bundles two skills and three agents that work as one system: a loop that plans, builds, verifies, reviews, and ships — and a reviewer that snaps everything that doesn't earn its place.
+Tesseract bundles two skills and two agents that work as one system: a loop that plans, builds, verifies, reviews, and ships — and a reviewer that snaps everything that doesn't earn its place.
 
 ## What's inside
 
@@ -13,36 +13,35 @@ Tesseract bundles two skills and three agents that work as one system: a loop th
 | `skills/mobius` | Skill | The loop: scope → analyze → plan → baseline tests → implement → verify → review → re-test → commit & push. Triggers on `mobius loop` / `mobius skill`. |
 | `skills/thanos` | Skill | The reviewer: correctness and security first, then extra code, needless complexity, and architecture bloat (KISS, YAGNI, SOLID, pragmatic DRY). Triggers on `thanos review` / `thanos snap`. |
 | `agents/code-architect` | Agent | Read-only architect. Analyzes existing patterns, produces implementation blueprints, and reviews plans and review findings against scope. |
-| `agents/coder` | Agent | Universal Staff Engineer. Polyglot, convention-adapting implementation plus tests and verification. |
-| `agents/principal-swe` | Agent | Principal full-stack engineer. PHP + React/TypeScript, Tailwind, accessibility, and secure API contracts. |
+| `agents/omnigineer` | Agent | Universal Staff Software Engineer. Polyglot, convention-adapting implementation plus tests and verification. |
 
 ## How it all fits together
 
 ```
 ask + context + scope
-        │
-        ▼
-  code-architect ──► analysis + implementation plan
-        │
-        ▼
-  run test suite (baseline; note pre-existing failures)
-        │
-        ▼
-  coder or principal-swe ──► implement with tests
-        │
-        ▼
-  verify: tests, lint, typecheck, build
-        │
-        ▼
-  thanos review ──► findings triaged against original scope
-        │              ├─ pre-existing or out of scope → ignored
-        │              └─ new and in scope → code-architect reviews it
-        │                                   └─ valid → plan updated → back to implement
-        ▼
-  run test suite again
-        │
-        ▼
-  commit + push ──► loop finished
+         │
+         ▼
+code-architect ──► analysis + implementation plan
+         │
+         ▼
+run test suite (baseline; note pre-existing failures)
+         │
+         ▼
+omnigineer ──► implement with tests
+         │
+         ▼
+verify: tests, lint, typecheck, build
+         │
+         ▼
+thanos review ──► findings triaged against original scope
+         │              ├─ pre-existing or out of scope → ignored
+         │              └─ new and in scope → code-architect reviews it
+         │                                   └─ valid → plan updated → back to implement
+         ▼
+run test suite again
+         │
+         ▼
+commit + push ──► loop finished
 ```
 
 - **Thanos** reports findings in-session and never posts to a PR or external system unless asked.
@@ -58,7 +57,7 @@ codex plugin add tesseract@github:seancanlas/tesseract
 /plugin install tesseract@tesseract
 ```
 
-Claude Code reads `.claude-plugin/plugin.json`. Skills appear as `/tesseract:thanos`, `/tesseract:mobius`; agents are namespaced as `tesseract:code-architect`, `tesseract:coder`, `tesseract:principal-swe`.
+Claude Code reads `.claude-plugin/plugin.json`. Skills appear as `/tesseract:thanos`, `/tesseract:mobius`; agents are namespaced as `tesseract:code-architect`, `tesseract:omnigineer`.
 
 ### OpenCode
 
@@ -75,7 +74,7 @@ or add it to `opencode.json(c)`:
 }
 ```
 
-The plugin registers both skills (`mobius`, `thanos`) and all three agents (`code-architect`, `coder`, `principal-swe`) when loaded.
+The plugin registers both skills (`mobius`, `thanos`) and both agents (`code-architect`, `omnigineer`) when loaded.
 
 ### Codex
 
@@ -97,8 +96,8 @@ From disk (no marketplace needed):
 
 3. Use the skills and agents:
 
-   - `/tesseract:thanos` / `/tesseract:mobius` — skills
-   - `tesseract:code-architect` / `tesseract:coder` / `tesseract:principal-swe` — agents (namespaced under the plugin)
+    - `/tesseract:thanos` / `/tesseract:mobius` — skills
+    - `tesseract:code-architect` / `tesseract:omnigineer` — agents (namespaced under the plugin)
 
 Or, from a running session, you can also `/plugin marketplace add seancanlas/tesseract` if you've configured the marketplace source pointing at this GitHub repo.
 
@@ -117,7 +116,7 @@ Copy `skills/<name>/` into your agent's skills directory, or point OpenCode at t
 - `thanos review my current changes`
 - `thanos snap this module — preserve its public behavior`
 - `Audit this repo's architecture with thanos`
-- `Plan this with code-architect, then implement with coder`
+- `Plan this with code-architect, then implement with omnigineer`
 
 ## Repository layout
 
@@ -134,8 +133,7 @@ tesseract/
 │   └── thanos/SKILL.md
 └── agents/
     ├── code-architect.md
-    ├── coder.md
-    └── principal-swe.md
+    └── omnigineer.md
 ```
 
 ## Which should I reach for?
@@ -146,7 +144,7 @@ tesseract/
 | Review a diff or clean up code | `thanos` |
 | Audit a whole repo's architecture | `thanos` (architecture scope) |
 | Design a feature blueprint without editing | `code-architect` |
-| Write or change code | `coder` or `principal-swe` |
+| Write or change code | `omnigineer` |
 | Check "is this over-engineered?" | `thanos` |
 
 ## Fun facts
